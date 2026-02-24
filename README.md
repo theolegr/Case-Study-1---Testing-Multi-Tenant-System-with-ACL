@@ -42,8 +42,9 @@ The request header `x-mock-response-name` is used to select the correct response
 3. Create a Postman Mock Server **from the MASTER collection**
 4. Set `base_url` in the environment to the Mock Server URL (e.g. `https://xxxx.mock.pstmn.io`)
 
-## Run Smoke (CLI)
-Smoke tests are grouped under folder `00_SMOKE` inside the MASTER collection.
+## Run CLI
+Smoke tests are grouped under folder `API_Smoke` inside the MASTER collection.
+Same for Security and Regression tests, respectively in `API_Security` and `API_Regression`.
 
 ```bash
 npm install
