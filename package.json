@@ -7,7 +7,9 @@
     "doc": "docs"
   },
   "scripts": {
-    "smoke": "bash newman/run-smoke.sh"
+    "smoke": "bash newman/run-smoke.sh",
+    "security": "bash newman/run-security.sh", 
+    "regression": "bash newman/run-regression.sh"
   },
   "keywords": [],
   "author": "",
