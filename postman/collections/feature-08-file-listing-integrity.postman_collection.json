@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "QA Portfolio - Feature 8 (File Listing & Integrity)",
+    "_postman_id": "d8f2f0d6-9d5b-4a7f-8c9d-999999999999",
+    "description": "Feature 8: File listing authorization + integrity. Dentist/assistant can list. Non-ACL forbidden. Listing returns only files for requested caseId.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Feature 8 - File Listing & Integrity",
+      "item": [
+        {
+          "name": "S-19.1 Dentist can list files (200 + at least 1 file)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Response is an array', function () { pm.expect(json).to.be.an('array'); });",
+                  "pm.test('At least 1 file returned', function () { pm.expect(json.length).to.be.above(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "200 List Files (Case A Only)" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}", "files"]
+            },
+            "description": "Maps to: R-19 / S-19.1 (Functional)."
+          },
+          "response": [
+            {
+              "name": "200 List Files (Case A Only)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{ "key": "Authorization", "value": "Bearer {{dentist_token}}" }],
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}/files", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}", "files"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "[\n  {\n    \"fileId\": \"file_pdf_001\",\n    \"caseId\": \"case_123\",\n    \"fileURL\": \"s3://bucket/case_123/report.pdf\",\n    \"fileType\": \"PDF\",\n    \"uploadedBy\": \"user_dentist_1\",\n    \"uploadedAt\": \"2026-02-16T20:22:00Z\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "S-19.2 Assistant can list files (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Response is an array', function () { pm.expect(json).to.be.an('array'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{assistant_token}}" },
+              { "key": "x-mock-response-name", "value": "200 List Files (Case A Only)" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}", "files"]
+            },
+            "description": "Maps to: R-19 / S-19.2 (Functional)."
+          }
+        },
+        {
+          "name": "S-20 Same-org user not in ACL cannot list files (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () { pm.response.to.have.status(403); });",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{user_x_token}}" },
+              { "key": "x-mock-response-name", "value": "403 Not-In-ACL Forbidden (List Files)" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}", "files"]
+            },
+            "description": "Maps to: R-20 / S-20 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Not-In-ACL Forbidden (List Files)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{ "key": "Authorization", "value": "Bearer {{user_x_token}}" }],
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}/files", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}", "files"] }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canRead permission on this case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-21 Listing integrity: all returned files belong to requested caseId (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const files = pm.response.json();",
+                  "const caseA = pm.environment.get('caseId');",
+                  "const caseB = pm.environment.get('caseId_b');",
+                  "",
+                  "pm.test('All files have caseId = case_a', function () {",
+                  "  pm.expect(files).to.be.an('array');",
+                  "  files.forEach(f => pm.expect(f.caseId).to.eql(caseA));",
+                  "});",
+                  "",
+                  "pm.test('No file has caseId = case_b', function () {",
+                  "  const anyB = files.some(f => f.caseId === caseB);",
+                  "  pm.expect(anyB).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "200 List Files (Case A Only)" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}", "files"]
+            },
+            "description": "Maps to: R-21 / S-21 (Functional). Reuses same list response, asserts integrity vs case_b."
+          }
+        }
+      ]
+    }
+  ]
+}

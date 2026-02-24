@@ -1,0 +1,314 @@
+{
+  "info": {
+    "_postman_id": "fcc6f8cf-a4e5-4aed-9f4c-cb5cd28ecab2",
+    "name": "QA Portfolio - Feature 1 (Auth & Identity)",
+    "description": "Postman collection for Feature 1: Authentication & Identity (portfolio demo).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "19295066"
+  },
+  "item": [
+    {
+      "name": "Feature 1 - Auth & Identity",
+      "item": [
+        {
+          "name": "S-01.1 Dentist logs in successfully",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('Response has token and user', function () {",
+                  "  pm.expect(json).to.have.property('token');",
+                  "  pm.expect(json).to.have.property('user');",
+                  "});",
+                  "",
+                  "pm.test('Identity matches org and role', function () {",
+                  "  pm.expect(json.user).to.have.property('userId');",
+                  "  pm.expect(json.user.orgId).to.eql(pm.environment.get('org_a_id'));",
+                  "  pm.expect(json.user.role).to.eql('dentist');",
+                  "});",
+                  "",
+                  "// Store token for later requests",
+                  "pm.environment.set('dentist_token', json.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Dentist Login",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{dentist_email}}\",\n  \"password\": \"{{dentist_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Maps to: @R-01 @S-01.1 @functional"
+          },
+          "response": [
+            {
+              "name": "200 Dentist Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{dentist_email}}\",\n  \"password\": \"{{dentist_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"token\": \"mock-jwt-dentist\",\n    \"user\": {\n        \"userId\": \"user_dentist_1\",\n        \"orgId\": \"org_a\",\n        \"role\": \"dentist\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-01.2 Assistant logs in successfully",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('Response has token and user', function () {",
+                  "  pm.expect(json).to.have.property('token');",
+                  "  pm.expect(json).to.have.property('user');",
+                  "});",
+                  "",
+                  "pm.test('Identity matches org and role', function () {",
+                  "  pm.expect(json.user).to.have.property('userId');",
+                  "  pm.expect(json.user.orgId).to.eql(pm.environment.get('org_a_id'));",
+                  "  pm.expect(json.user.role).to.eql('assistant');",
+                  "});",
+                  "",
+                  "// Store token for later requests",
+                  "pm.environment.set('assistant_token', json.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Assistant Login",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{assistant_email}}\",\n  \"password\": \"{{assistant_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Maps to: @R-01 @S-01.2 @functional"
+          },
+          "response": [
+            {
+              "name": "200 Assistant Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{assistant_email}}\",\n  \"password\": \"{{assistant_password}}\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"token\": \"mock-jwt-assistant\",\n    \"user\": {\n        \"userId\": \"user_assistant_1\",\n        \"orgId\": \"org_a\",\n        \"role\": \"assistant\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-02 Request without token is rejected (GET /me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 401', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "// Optional: validate error schema if present",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message (optional)', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {",
+                  "  // Body may be empty; ignore",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-mock-response-name",
+                "value": "401 Unauthorized",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "me"
+              ]
+            },
+            "description": "Maps to: @R-02 @S-02 @negative @auth. Intentionally no Authorization header."
+          },
+          "response": [
+            {
+              "name": "401 Unauthorized",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "me"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": \"UNAUTHORIZED\",\n    \"message\": \"Missing or invalid token.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

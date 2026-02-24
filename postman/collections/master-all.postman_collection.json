@@ -1,0 +1,5342 @@
+{
+  "info": {
+    "_postman_id": "1d155ef4-ff06-4667-95a5-a858d86e84f5",
+    "name": "Master - All collections",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "19295066"
+  },
+  "item": [
+    {
+      "name": "Feature 1 - Auth & Identity Copy",
+      "item": [
+        {
+          "name": "S-01.1 Dentist logs in successfully",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('Response has token and user', function () {",
+                  "  pm.expect(json).to.have.property('token');",
+                  "  pm.expect(json).to.have.property('user');",
+                  "});",
+                  "",
+                  "pm.test('Identity matches org and role', function () {",
+                  "  pm.expect(json.user).to.have.property('userId');",
+                  "  pm.expect(json.user.orgId).to.eql(pm.environment.get('org_a_id'));",
+                  "  pm.expect(json.user.role).to.eql('dentist');",
+                  "});",
+                  "",
+                  "// Store token for later requests",
+                  "pm.environment.set('dentist_token', json.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Dentist Login",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{dentist_email}}\",\n  \"password\": \"{{dentist_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Maps to: @R-01 @S-01.1 @functional"
+          },
+          "response": [
+            {
+              "name": "200 Dentist Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{dentist_email}}\",\n  \"password\": \"{{dentist_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"token\": \"mock-jwt-dentist\",\n    \"user\": {\n        \"userId\": \"user_dentist_1\",\n        \"orgId\": \"org_a\",\n        \"role\": \"dentist\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-01.2 Assistant logs in successfully",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('Response has token and user', function () {",
+                  "  pm.expect(json).to.have.property('token');",
+                  "  pm.expect(json).to.have.property('user');",
+                  "});",
+                  "",
+                  "pm.test('Identity matches org and role', function () {",
+                  "  pm.expect(json.user).to.have.property('userId');",
+                  "  pm.expect(json.user.orgId).to.eql(pm.environment.get('org_a_id'));",
+                  "  pm.expect(json.user.role).to.eql('assistant');",
+                  "});",
+                  "",
+                  "// Store token for later requests",
+                  "pm.environment.set('assistant_token', json.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Assistant Login",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{assistant_email}}\",\n  \"password\": \"{{assistant_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Maps to: @R-01 @S-01.2 @functional"
+          },
+          "response": [
+            {
+              "name": "200 Assistant Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{assistant_email}}\",\n  \"password\": \"{{assistant_password}}\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"token\": \"mock-jwt-assistant\",\n    \"user\": {\n        \"userId\": \"user_assistant_1\",\n        \"orgId\": \"org_a\",\n        \"role\": \"assistant\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-02 Request without token is rejected (GET /me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 401', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "// Optional: validate error schema if present",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message (optional)', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {",
+                  "  // Body may be empty; ignore",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-mock-response-name",
+                "value": "401 Unauthorized",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "me"
+              ]
+            },
+            "description": "Maps to: @R-02 @S-02 @negative @auth. Intentionally no Authorization header."
+          },
+          "response": [
+            {
+              "name": "401 Unauthorized",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "me"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": \"UNAUTHORIZED\",\n    \"message\": \"Missing or invalid token.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feature 2 - Multi-Tenant Isolation Copy",
+      "item": [
+        {
+          "name": "S-03 User from another org cannot read case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {",
+                  "  // ignore if empty body",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_b_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Cross-Org Forbidden (Get Case)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-03 / S-03 (Negative/Security). Cross-org case read must be forbidden."
+          },
+          "response": [
+            {
+              "name": "403 Cross-Org Forbidden (Get Case)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_b_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"Cross-org access is forbidden.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-04 User from another org cannot list files of a case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {",
+                  "  // ignore if empty body",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_b_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Cross-Org Forbidden (List Files)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-04 / S-04 (Negative/Security). Cross-org file listing must be forbidden."
+          },
+          "response": [
+            {
+              "name": "403 Cross-Org Forbidden (List Files)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_b_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"Cross-org access is forbidden.\" }"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feature 3 - Case Creation & Default ACL Copy",
+      "item": [
+        {
+          "name": "S-05 Dentist creates case (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('Case has required fields', function () {",
+                  "  pm.expect(json).to.have.property('caseId');",
+                  "  pm.expect(json).to.have.property('orgId');",
+                  "  pm.expect(json).to.have.property('patientId');",
+                  "  pm.expect(json).to.have.property('dentistId');",
+                  "  pm.expect(json).to.have.property('permissions');",
+                  "  pm.expect(json.permissions).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Case belongs to org_a', function () {",
+                  "  pm.expect(json.orgId).to.eql(pm.environment.get('org_a_id'));",
+                  "});",
+                  "",
+                  "// store for next requests",
+                  "pm.environment.set('caseId', json.caseId);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "201 Case Created (Default ACL)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_001\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases"
+              ]
+            },
+            "description": "Maps to: R-05 / S-05 (Functional)."
+          },
+          "response": [
+            {
+              "name": "201 Case Created (Default ACL)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patientId\": \"patient_001\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_001\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"createdAt\": \"2026-02-16T19:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-06 Default permissions grant dentist full CRUD (GET case 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "const dentistId = pm.environment.get('dentist_userId');",
+                  "const perms = json.permissions || [];",
+                  "const p = perms.find(x => x.userId === dentistId);",
+                  "",
+                  "pm.test('Dentist ACL entry exists', function () {",
+                  "  pm.expect(p).to.be.ok;",
+                  "});",
+                  "pm.test('Dentist has full CRUD', function () {",
+                  "  pm.expect(p.canCreate).to.eql(true);",
+                  "  pm.expect(p.canRead).to.eql(true);",
+                  "  pm.expect(p.canUpdate).to.eql(true);",
+                  "  pm.expect(p.canDelete).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Get Case (Default ACL)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-06 / S-06 (Functional)."
+          },
+          "response": [
+            {
+              "name": "200 Get Case (Default ACL)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_001\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"createdAt\": \"2026-02-16T19:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-07 Default permissions grant assistant read-only (GET case 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "const assistantId = pm.environment.get('assistant_userId');",
+                  "const perms = json.permissions || [];",
+                  "const p = perms.find(x => x.userId === assistantId);",
+                  "",
+                  "pm.test('Assistant ACL entry exists', function () {",
+                  "  pm.expect(p).to.be.ok;",
+                  "});",
+                  "pm.test('Assistant is read-only', function () {",
+                  "  pm.expect(p.canCreate).to.eql(false);",
+                  "  pm.expect(p.canRead).to.eql(true);",
+                  "  pm.expect(p.canUpdate).to.eql(false);",
+                  "  pm.expect(p.canDelete).to.eql(false);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Get Case (Default ACL)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-07 / S-07 (Functional)."
+          },
+          "response": []
+        },
+        {
+          "name": "S-08 Assistant cannot create case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Assistant Forbidden (Create Case)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_001\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases"
+              ]
+            },
+            "description": "Maps to: R-08 / S-08 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Create Case)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patientId\": \"patient_001\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"Only dentists can create cases.\" }"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feature 4 - Case Read Access (ACL) Copy",
+      "item": [
+        {
+          "name": "S-09 Assistant can read case by default (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('CaseId matches env caseId', function () {",
+                  "  pm.expect(json.caseId).to.eql(pm.environment.get('caseId'));",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Get Case (Default ACL)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-09 / S-09 (Functional). Assistant has canRead by default."
+          },
+          "response": [
+            {
+              "name": "200 Get Case (Default ACL)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_001\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"createdAt\": \"2026-02-16T19:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-10 Same-org user not in ACL cannot read case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_x_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Same-Org Not-In-ACL Forbidden (Get Case)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-10 / S-10 (Negative/Auth). Same org but not in ACL must be forbidden."
+          },
+          "response": [
+            {
+              "name": "403 Same-Org Not-In-ACL Forbidden (Get Case)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_x_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canRead permission on this case.\" }"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feature 5 - Case Update & Delete (ACL) Copy",
+      "item": [
+        {
+          "name": "S-11 Dentist can update case (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('CaseId matches env', function () {",
+                  "  pm.expect(json.caseId).to.eql(pm.environment.get('caseId'));",
+                  "});",
+                  "pm.test('PatientId updated', function () {",
+                  "  pm.expect(json.patientId).to.eql('patient_002');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Case Updated"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_002\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-11 / S-11 (Functional)."
+          },
+          "response": [
+            {
+              "name": "200 Case Updated",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patientId\": \"patient_002\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_002\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"updatedAt\": \"2026-02-16T20:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-12 Assistant cannot update case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Assistant Forbidden (Update Case)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_002\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-12 / S-12 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Update Case)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patientId\": \"patient_002\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canUpdate permission on this case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-13 Dentist can delete case (204)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 204', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "204 Case Deleted"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-13 / S-13 (Functional)."
+          },
+          "response": [
+            {
+              "name": "204 Case Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "S-14 Assistant cannot delete case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Assistant Forbidden (Delete Case)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-14 / S-14 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Delete Case)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canDelete permission on this case.\" }"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feature 6 - File Upload Authorization Copy",
+      "item": [
+        {
+          "name": "S-15 Dentist uploads a file successfully (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('File has required fields', function () {",
+                  "  pm.expect(json).to.have.property('fileId');",
+                  "  pm.expect(json).to.have.property('caseId');",
+                  "  pm.expect(json).to.have.property('fileType');",
+                  "  pm.expect(json).to.have.property('fileURL');",
+                  "  pm.expect(json).to.have.property('uploadedBy');",
+                  "  pm.expect(json).to.have.property('uploadedAt');",
+                  "});",
+                  "",
+                  "pm.test('File metadata matches expectations', function () {",
+                  "  pm.expect(json.caseId).to.eql(pm.environment.get('caseId'));",
+                  "  pm.expect(json.fileType).to.eql('PDF');",
+                  "  pm.expect(json.uploadedBy).to.eql(pm.environment.get('dentist_userId'));",
+                  "});",
+                  "",
+                  "pm.environment.set('fileId', json.fileId);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "201 File Uploaded (PDF)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/prescription.pdf\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-15 / S-15 (Functional)."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (PDF)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/prescription.pdf\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"fileId\": \"file_456\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/prescription.pdf\",\n  \"fileType\": \"PDF\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:10:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-16 Assistant cannot upload file (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Assistant Forbidden (Upload File)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/prescription.pdf\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-16 / S-16 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Upload File)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/prescription.pdf\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canCreate permission on this case.\" }"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feature 7 - File Type Validation Copy",
+      "item": [
+        {
+          "name": "S-17.1 Upload STL accepted (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('fileType is STL', function () { pm.expect(json.fileType).to.eql('STL'); });",
+                  "pm.test('caseId matches', function () { pm.expect(json.caseId).to.eql(pm.environment.get('caseId')); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "201 File Uploaded (STL)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"STL\",\n  \"fileURL\": \"s3://bucket/case_123/model.stl\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-17 / S-17 (Functional) - STL accepted."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (STL)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"STL\",\n  \"fileURL\": \"s3://bucket/case_123/model.stl\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"fileId\": \"file_stl_001\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/model.stl\",\n  \"fileType\": \"STL\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:20:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-17.2 Upload DICOM accepted (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('fileType is DICOM', function () { pm.expect(json.fileType).to.eql('DICOM'); });",
+                  "pm.test('caseId matches', function () { pm.expect(json.caseId).to.eql(pm.environment.get('caseId')); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "201 File Uploaded (DICOM)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"DICOM\",\n  \"fileURL\": \"s3://bucket/case_123/radio.dcm\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-17 / S-17 (Functional) - DICOM accepted."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (DICOM)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"DICOM\",\n  \"fileURL\": \"s3://bucket/case_123/radio.dcm\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"fileId\": \"file_dicom_001\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/radio.dcm\",\n  \"fileType\": \"DICOM\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:21:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-17.3 Upload PDF accepted (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('fileType is PDF', function () { pm.expect(json.fileType).to.eql('PDF'); });",
+                  "pm.test('caseId matches', function () { pm.expect(json.caseId).to.eql(pm.environment.get('caseId')); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "201 File Uploaded (PDF)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/report.pdf\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-17 / S-17 (Functional) - PDF accepted."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (PDF)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/report.pdf\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"fileId\": \"file_pdf_001\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/report.pdf\",\n  \"fileType\": \"PDF\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:22:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-18 Upload unsupported type rejected (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "400 Unsupported File Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"TXT\",\n  \"fileURL\": \"s3://bucket/case_123/notes.txt\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-18 / S-18 (Negative/Validation) - TXT rejected."
+          },
+          "response": [
+            {
+              "name": "400 Unsupported File Type",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"TXT\",\n  \"fileURL\": \"s3://bucket/case_123/notes.txt\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"VALIDATION_ERROR\", \"message\": \"Unsupported fileType. Allowed: STL, DICOM, PDF.\" }"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feature 8 - File Listing & Integrity Copy",
+      "item": [
+        {
+          "name": "S-19.1 Dentist can list files (200 + at least 1 file)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Response is an array', function () { pm.expect(json).to.be.an('array'); });",
+                  "pm.test('At least 1 file returned', function () { pm.expect(json.length).to.be.above(0); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 List Files (Case A Only)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-19 / S-19.1 (Functional)."
+          },
+          "response": [
+            {
+              "name": "200 List Files (Case A Only)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"fileId\": \"file_pdf_001\",\n    \"caseId\": \"case_123\",\n    \"fileURL\": \"s3://bucket/case_123/report.pdf\",\n    \"fileType\": \"PDF\",\n    \"uploadedBy\": \"user_dentist_1\",\n    \"uploadedAt\": \"2026-02-16T20:22:00Z\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "S-19.2 Assistant can list files (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Response is an array', function () { pm.expect(json).to.be.an('array'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 List Files (Case A Only)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-19 / S-19.2 (Functional)."
+          },
+          "response": []
+        },
+        {
+          "name": "S-20 Same-org user not in ACL cannot list files (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () { pm.response.to.have.status(403); });",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_x_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Not-In-ACL Forbidden (List Files)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-20 / S-20 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Not-In-ACL Forbidden (List Files)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_x_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canRead permission on this case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-21 Listing integrity: all returned files belong to requested caseId (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const files = pm.response.json();",
+                  "const caseA = pm.environment.get('caseId');",
+                  "const caseB = pm.environment.get('caseId_b');",
+                  "",
+                  "pm.test('All files have caseId = case_a', function () {",
+                  "  pm.expect(files).to.be.an('array');",
+                  "  files.forEach(f => pm.expect(f.caseId).to.eql(caseA));",
+                  "});",
+                  "",
+                  "pm.test('No file has caseId = case_b', function () {",
+                  "  const anyB = files.some(f => f.caseId === caseB);",
+                  "  pm.expect(anyB).to.eql(false);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 List Files (Case A Only)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-21 / S-21 (Functional). Reuses same list response, asserts integrity vs case_b."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feature 9 - Case ACL Management Copy",
+      "item": [
+        {
+          "name": "S-22 Cannot add cross-org user in ACL (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "400 Cross-Org User In ACL"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false },\n    { \"userId\": \"{{dentist_b_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "acl"
+              ]
+            },
+            "description": "R-22 / S-22. Validation: only same-org users can be present in ACL. Cross-org user -> 400."
+          },
+          "response": [
+            {
+              "name": "400 Cross-Org User In ACL",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false },\n    { \"userId\": \"{{dentist_b_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "acl"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"VALIDATION_ERROR\", \"message\": \"ACL entries must belong to the same org as the case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-23.1 User without update access cannot update ACL (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 No canUpdate For ACL Change"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "acl"
+              ]
+            },
+            "description": "R-23 / S-23.1. AuthZ: only users with canUpdate on the case can update ACL. Assistant (read-only) -> 403."
+          },
+          "response": [
+            {
+              "name": "403 No canUpdate For ACL Change",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "acl"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canUpdate permission to modify ACL.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-23.2 User with update access can update ACL (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('ACL updated contains assistant with canUpdate true', function () {",
+                  "  pm.expect(json).to.have.property('permissions');",
+                  "  const p = (json.permissions || []).find(x => x.userId === pm.environment.get('assistant_userId'));",
+                  "  pm.expect(p, 'assistant ACL entry missing').to.be.ok;",
+                  "  pm.expect(p.canUpdate).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 ACL Updated (Assistant canUpdate)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "acl"
+              ]
+            },
+            "description": "R-23 / S-23.2. Functional: dentist (canUpdate) updates ACL to grant assistant canUpdate."
+          },
+          "response": [
+            {
+              "name": "200 ACL Updated (Assistant canUpdate)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "acl"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": false }\n  ],\n  \"updatedAt\": \"2026-02-16T20:40:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-24 Owner cannot remove their own access safeguards (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "400 Owner Safeguard Violation"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "acl"
+              ]
+            },
+            "description": "R-24 / S-24. Validation safeguard: owner must remain full CRUD; cannot remove all owner permissions -> 400."
+          },
+          "response": [
+            {
+              "name": "400 Owner Safeguard Violation",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "acl"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"VALIDATION_ERROR\", \"message\": \"Owner must remain full CRUD on the case.\" }"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API_Smoke",
+      "item": [
+        {
+          "name": "S-01.1 Dentist logs in successfully",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('Response has token and user', function () {",
+                  "  pm.expect(json).to.have.property('token');",
+                  "  pm.expect(json).to.have.property('user');",
+                  "});",
+                  "",
+                  "pm.test('Identity matches org and role', function () {",
+                  "  pm.expect(json.user).to.have.property('userId');",
+                  "  pm.expect(json.user.orgId).to.eql(pm.environment.get('org_a_id'));",
+                  "  pm.expect(json.user.role).to.eql('dentist');",
+                  "});",
+                  "",
+                  "// Store token for later requests",
+                  "pm.environment.set('dentist_token', json.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Dentist Login",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{dentist_email}}\",\n  \"password\": \"{{dentist_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Maps to: @R-01 @S-01.1 @functional"
+          },
+          "response": [
+            {
+              "name": "200 Dentist Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{dentist_email}}\",\n  \"password\": \"{{dentist_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"token\": \"mock-jwt-dentist\",\n    \"user\": {\n        \"userId\": \"user_dentist_1\",\n        \"orgId\": \"org_a\",\n        \"role\": \"dentist\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-02 Request without token is rejected (GET /me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 401', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "// Optional: validate error schema if present",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message (optional)', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {",
+                  "  // Body may be empty; ignore",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-mock-response-name",
+                "value": "401 Unauthorized",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "me"
+              ]
+            },
+            "description": "Maps to: @R-02 @S-02 @negative @auth. Intentionally no Authorization header."
+          },
+          "response": [
+            {
+              "name": "401 Unauthorized",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "me"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": \"UNAUTHORIZED\",\n    \"message\": \"Missing or invalid token.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-03 User from another org cannot read case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {",
+                  "  // ignore if empty body",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_b_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Cross-Org Forbidden (Get Case)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-03 / S-03 (Negative/Security). Cross-org case read must be forbidden."
+          },
+          "response": [
+            {
+              "name": "403 Cross-Org Forbidden (Get Case)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_b_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"Cross-org access is forbidden.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-05 Dentist creates case (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('Case has required fields', function () {",
+                  "  pm.expect(json).to.have.property('caseId');",
+                  "  pm.expect(json).to.have.property('orgId');",
+                  "  pm.expect(json).to.have.property('patientId');",
+                  "  pm.expect(json).to.have.property('dentistId');",
+                  "  pm.expect(json).to.have.property('permissions');",
+                  "  pm.expect(json.permissions).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Case belongs to org_a', function () {",
+                  "  pm.expect(json.orgId).to.eql(pm.environment.get('org_a_id'));",
+                  "});",
+                  "",
+                  "// store for next requests",
+                  "pm.environment.set('caseId', json.caseId);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "201 Case Created (Default ACL)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_001\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases"
+              ]
+            },
+            "description": "Maps to: R-05 / S-05 (Functional)."
+          },
+          "response": [
+            {
+              "name": "201 Case Created (Default ACL)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patientId\": \"patient_001\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_001\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"createdAt\": \"2026-02-16T19:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-15 Dentist uploads a file successfully (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('File has required fields', function () {",
+                  "  pm.expect(json).to.have.property('fileId');",
+                  "  pm.expect(json).to.have.property('caseId');",
+                  "  pm.expect(json).to.have.property('fileType');",
+                  "  pm.expect(json).to.have.property('fileURL');",
+                  "  pm.expect(json).to.have.property('uploadedBy');",
+                  "  pm.expect(json).to.have.property('uploadedAt');",
+                  "});",
+                  "",
+                  "pm.test('File metadata matches expectations', function () {",
+                  "  pm.expect(json.caseId).to.eql(pm.environment.get('caseId'));",
+                  "  pm.expect(json.fileType).to.eql('PDF');",
+                  "  pm.expect(json.uploadedBy).to.eql(pm.environment.get('dentist_userId'));",
+                  "});",
+                  "",
+                  "pm.environment.set('fileId', json.fileId);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "201 File Uploaded (PDF)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/prescription.pdf\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-15 / S-15 (Functional)."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (PDF)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/prescription.pdf\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"fileId\": \"file_456\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/prescription.pdf\",\n  \"fileType\": \"PDF\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:10:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-19.1 Dentist can list files (200 + at least 1 file)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Response is an array', function () { pm.expect(json).to.be.an('array'); });",
+                  "pm.test('At least 1 file returned', function () { pm.expect(json.length).to.be.above(0); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 List Files (Case A Only)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-19 / S-19.1 (Functional)."
+          },
+          "response": [
+            {
+              "name": "200 List Files (Case A Only)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"fileId\": \"file_pdf_001\",\n    \"caseId\": \"case_123\",\n    \"fileURL\": \"s3://bucket/case_123/report.pdf\",\n    \"fileType\": \"PDF\",\n    \"uploadedBy\": \"user_dentist_1\",\n    \"uploadedAt\": \"2026-02-16T20:22:00Z\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API_Security",
+      "item": [
+        {
+          "name": "S-02 Request without token is rejected (GET /me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 401', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "// Optional: validate error schema if present",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message (optional)', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {",
+                  "  // Body may be empty; ignore",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-mock-response-name",
+                "value": "401 Unauthorized",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "me"
+              ]
+            },
+            "description": "Maps to: @R-02 @S-02 @negative @auth. Intentionally no Authorization header."
+          },
+          "response": [
+            {
+              "name": "401 Unauthorized",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "me"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"code\": \"UNAUTHORIZED\",\n    \"message\": \"Missing or invalid token.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-03 User from another org cannot read case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {",
+                  "  // ignore if empty body",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_b_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Cross-Org Forbidden (Get Case)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-03 / S-03 (Negative/Security). Cross-org case read must be forbidden."
+          },
+          "response": [
+            {
+              "name": "403 Cross-Org Forbidden (Get Case)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_b_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"Cross-org access is forbidden.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-04 User from another org cannot list files of a case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {",
+                  "  // ignore if empty body",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_b_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Cross-Org Forbidden (List Files)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-04 / S-04 (Negative/Security). Cross-org file listing must be forbidden."
+          },
+          "response": [
+            {
+              "name": "403 Cross-Org Forbidden (List Files)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_b_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"Cross-org access is forbidden.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-08 Assistant cannot create case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Assistant Forbidden (Create Case)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_001\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases"
+              ]
+            },
+            "description": "Maps to: R-08 / S-08 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Create Case)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patientId\": \"patient_001\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"Only dentists can create cases.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-10 Same-org user not in ACL cannot read case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_x_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Same-Org Not-In-ACL Forbidden (Get Case)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-10 / S-10 (Negative/Auth). Same org but not in ACL must be forbidden."
+          },
+          "response": [
+            {
+              "name": "403 Same-Org Not-In-ACL Forbidden (Get Case)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_x_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canRead permission on this case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-12 Assistant cannot update case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Assistant Forbidden (Update Case)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_002\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-12 / S-12 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Update Case)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patientId\": \"patient_002\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canUpdate permission on this case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-14 Assistant cannot delete case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Assistant Forbidden (Delete Case)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-14 / S-14 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Delete Case)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canDelete permission on this case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-16 Assistant cannot upload file (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Assistant Forbidden (Upload File)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/prescription.pdf\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-16 / S-16 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Upload File)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/prescription.pdf\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canCreate permission on this case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-20 Same-org user not in ACL cannot list files (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () { pm.response.to.have.status(403); });",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user_x_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 Not-In-ACL Forbidden (List Files)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-20 / S-20 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Not-In-ACL Forbidden (List Files)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{user_x_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canRead permission on this case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-23.1 User without update access cannot update ACL (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "403 No canUpdate For ACL Change"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "acl"
+              ]
+            },
+            "description": "R-23 / S-23.1. AuthZ: only users with canUpdate on the case can update ACL. Assistant (read-only) -> 403."
+          },
+          "response": [
+            {
+              "name": "403 No canUpdate For ACL Change",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "acl"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canUpdate permission to modify ACL.\" }"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API_Regression",
+      "item": [
+        {
+          "name": "S-01.2 Assistant logs in successfully",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('Response has token and user', function () {",
+                  "  pm.expect(json).to.have.property('token');",
+                  "  pm.expect(json).to.have.property('user');",
+                  "});",
+                  "",
+                  "pm.test('Identity matches org and role', function () {",
+                  "  pm.expect(json.user).to.have.property('userId');",
+                  "  pm.expect(json.user.orgId).to.eql(pm.environment.get('org_a_id'));",
+                  "  pm.expect(json.user.role).to.eql('assistant');",
+                  "});",
+                  "",
+                  "// Store token for later requests",
+                  "pm.environment.set('assistant_token', json.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Assistant Login",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{assistant_email}}\",\n  \"password\": \"{{assistant_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Maps to: @R-01 @S-01.2 @functional"
+          },
+          "response": [
+            {
+              "name": "200 Assistant Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{assistant_email}}\",\n  \"password\": \"{{assistant_password}}\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"token\": \"mock-jwt-assistant\",\n    \"user\": {\n        \"userId\": \"user_assistant_1\",\n        \"orgId\": \"org_a\",\n        \"role\": \"assistant\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-06 Default permissions grant dentist full CRUD (GET case 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "const dentistId = pm.environment.get('dentist_userId');",
+                  "const perms = json.permissions || [];",
+                  "const p = perms.find(x => x.userId === dentistId);",
+                  "",
+                  "pm.test('Dentist ACL entry exists', function () {",
+                  "  pm.expect(p).to.be.ok;",
+                  "});",
+                  "pm.test('Dentist has full CRUD', function () {",
+                  "  pm.expect(p.canCreate).to.eql(true);",
+                  "  pm.expect(p.canRead).to.eql(true);",
+                  "  pm.expect(p.canUpdate).to.eql(true);",
+                  "  pm.expect(p.canDelete).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Get Case (Default ACL)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-06 / S-06 (Functional)."
+          },
+          "response": [
+            {
+              "name": "200 Get Case (Default ACL)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_001\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"createdAt\": \"2026-02-16T19:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-07 Default permissions grant assistant read-only (GET case 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "const assistantId = pm.environment.get('assistant_userId');",
+                  "const perms = json.permissions || [];",
+                  "const p = perms.find(x => x.userId === assistantId);",
+                  "",
+                  "pm.test('Assistant ACL entry exists', function () {",
+                  "  pm.expect(p).to.be.ok;",
+                  "});",
+                  "pm.test('Assistant is read-only', function () {",
+                  "  pm.expect(p.canCreate).to.eql(false);",
+                  "  pm.expect(p.canRead).to.eql(true);",
+                  "  pm.expect(p.canUpdate).to.eql(false);",
+                  "  pm.expect(p.canDelete).to.eql(false);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Get Case (Default ACL)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-07 / S-07 (Functional)."
+          },
+          "response": []
+        },
+        {
+          "name": "S-09 Assistant can read case by default (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('CaseId matches env caseId', function () {",
+                  "  pm.expect(json.caseId).to.eql(pm.environment.get('caseId'));",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Get Case (Default ACL)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-09 / S-09 (Functional). Assistant has canRead by default."
+          },
+          "response": [
+            {
+              "name": "200 Get Case (Default ACL)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{assistant_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_001\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"createdAt\": \"2026-02-16T19:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-11 Dentist can update case (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('CaseId matches env', function () {",
+                  "  pm.expect(json.caseId).to.eql(pm.environment.get('caseId'));",
+                  "});",
+                  "pm.test('PatientId updated', function () {",
+                  "  pm.expect(json.patientId).to.eql('patient_002');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 Case Updated"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_002\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-11 / S-11 (Functional)."
+          },
+          "response": [
+            {
+              "name": "200 Case Updated",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patientId\": \"patient_002\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_002\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"updatedAt\": \"2026-02-16T20:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-13 Dentist can delete case (204)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 204', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "204 Case Deleted"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Maps to: R-13 / S-13 (Functional)."
+          },
+          "response": [
+            {
+              "name": "204 Case Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "S-17.1 Upload STL accepted (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('fileType is STL', function () { pm.expect(json.fileType).to.eql('STL'); });",
+                  "pm.test('caseId matches', function () { pm.expect(json.caseId).to.eql(pm.environment.get('caseId')); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "201 File Uploaded (STL)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"STL\",\n  \"fileURL\": \"s3://bucket/case_123/model.stl\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-17 / S-17 (Functional) - STL accepted."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (STL)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"STL\",\n  \"fileURL\": \"s3://bucket/case_123/model.stl\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"fileId\": \"file_stl_001\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/model.stl\",\n  \"fileType\": \"STL\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:20:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-17.2 Upload DICOM accepted (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('fileType is DICOM', function () { pm.expect(json.fileType).to.eql('DICOM'); });",
+                  "pm.test('caseId matches', function () { pm.expect(json.caseId).to.eql(pm.environment.get('caseId')); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "201 File Uploaded (DICOM)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"DICOM\",\n  \"fileURL\": \"s3://bucket/case_123/radio.dcm\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-17 / S-17 (Functional) - DICOM accepted."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (DICOM)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"DICOM\",\n  \"fileURL\": \"s3://bucket/case_123/radio.dcm\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"fileId\": \"file_dicom_001\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/radio.dcm\",\n  \"fileType\": \"DICOM\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:21:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-17.3 Upload PDF accepted (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('fileType is PDF', function () { pm.expect(json.fileType).to.eql('PDF'); });",
+                  "pm.test('caseId matches', function () { pm.expect(json.caseId).to.eql(pm.environment.get('caseId')); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "201 File Uploaded (PDF)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/report.pdf\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-17 / S-17 (Functional) - PDF accepted."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (PDF)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/report.pdf\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"fileId\": \"file_pdf_001\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/report.pdf\",\n  \"fileType\": \"PDF\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:22:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-18 Upload unsupported type rejected (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "400 Unsupported File Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileType\": \"TXT\",\n  \"fileURL\": \"s3://bucket/case_123/notes.txt\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-18 / S-18 (Negative/Validation) - TXT rejected."
+          },
+          "response": [
+            {
+              "name": "400 Unsupported File Type",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileType\": \"TXT\",\n  \"fileURL\": \"s3://bucket/case_123/notes.txt\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/files",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "files"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"VALIDATION_ERROR\", \"message\": \"Unsupported fileType. Allowed: STL, DICOM, PDF.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-19.2 Assistant can list files (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Response is an array', function () { pm.expect(json).to.be.an('array'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{assistant_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 List Files (Case A Only)"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "files"
+              ]
+            },
+            "description": "Maps to: R-19 / S-19.2 (Functional)."
+          },
+          "response": []
+        },
+        {
+          "name": "S-22 Cannot add cross-org user in ACL (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "400 Cross-Org User In ACL"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false },\n    { \"userId\": \"{{dentist_b_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "acl"
+              ]
+            },
+            "description": "R-22 / S-22. Validation: only same-org users can be present in ACL. Cross-org user -> 400."
+          },
+          "response": [
+            {
+              "name": "400 Cross-Org User In ACL",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false },\n    { \"userId\": \"{{dentist_b_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "acl"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"VALIDATION_ERROR\", \"message\": \"ACL entries must belong to the same org as the case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-23.2 User with update access can update ACL (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('ACL updated contains assistant with canUpdate true', function () {",
+                  "  pm.expect(json).to.have.property('permissions');",
+                  "  const p = (json.permissions || []).find(x => x.userId === pm.environment.get('assistant_userId'));",
+                  "  pm.expect(p, 'assistant ACL entry missing').to.be.ok;",
+                  "  pm.expect(p.canUpdate).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "200 ACL Updated (Assistant canUpdate)"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "acl"
+              ]
+            },
+            "description": "R-23 / S-23.2. Functional: dentist (canUpdate) updates ACL to grant assistant canUpdate."
+          },
+          "response": [
+            {
+              "name": "200 ACL Updated (Assistant canUpdate)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "acl"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": false }\n  ],\n  \"updatedAt\": \"2026-02-16T20:40:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-24 Owner cannot remove their own access safeguards (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dentist_token}}"
+              },
+              {
+                "key": "x-mock-response-name",
+                "value": "400 Owner Safeguard Violation"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{caseId}}",
+                "acl"
+              ]
+            },
+            "description": "R-24 / S-24. Validation safeguard: owner must remain full CRUD; cannot remove all owner permissions -> 400."
+          },
+          "response": [
+            {
+              "name": "400 Owner Safeguard Violation",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{dentist_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{caseId}}",
+                    "acl"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{ \"code\": \"VALIDATION_ERROR\", \"message\": \"Owner must remain full CRUD on the case.\" }"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "QA Portfolio - Feature 4 (Case Read Access - ACL)",
+    "_postman_id": "f2f2f0d6-9d5b-4a7f-8c9d-555555555555",
+    "description": "Feature 4: Case read access via ACL (mock-ready). Assistant can read by default. Same-org non-ACL user is forbidden (403).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Feature 4 - Case Read Access (ACL)",
+      "item": [
+        {
+          "name": "S-09 Assistant can read case by default (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('CaseId matches env caseId', function () {",
+                  "  pm.expect(json.caseId).to.eql(pm.environment.get('caseId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{assistant_token}}" },
+              { "key": "x-mock-response-name", "value": "200 Get Case (Default ACL)" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}"]
+            },
+            "description": "Maps to: R-09 / S-09 (Functional). Assistant has canRead by default."
+          },
+          "response": [
+            {
+              "name": "200 Get Case (Default ACL)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{assistant_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_001\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"createdAt\": \"2026-02-16T19:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-10 Same-org user not in ACL cannot read case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{user_x_token}}" },
+              { "key": "x-mock-response-name", "value": "403 Same-Org Not-In-ACL Forbidden (Get Case)" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}"]
+            },
+            "description": "Maps to: R-10 / S-10 (Negative/Auth). Same org but not in ACL must be forbidden."
+          },
+          "response": [
+            {
+              "name": "403 Same-Org Not-In-ACL Forbidden (Get Case)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{user_x_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}"] }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canRead permission on this case.\" }"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

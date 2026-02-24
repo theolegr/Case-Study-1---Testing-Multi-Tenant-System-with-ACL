@@ -1,0 +1,203 @@
+{
+  "info": {
+    "name": "QA Portfolio - Feature 7 (File Type Validation)",
+    "_postman_id": "c7f2f0d6-9d5b-4a7f-8c9d-888888888888",
+    "description": "Feature 7: Only STL/DICOM/PDF accepted. Unsupported type rejected with 400. Mock-ready with x-mock-response-name.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Feature 7 - File Type Validation",
+      "item": [
+        {
+          "name": "S-17.1 Upload STL accepted (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('fileType is STL', function () { pm.expect(json.fileType).to.eql('STL'); });",
+                  "pm.test('caseId matches', function () { pm.expect(json.caseId).to.eql(pm.environment.get('caseId')); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "201 File Uploaded (STL)" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"fileType\": \"STL\",\n  \"fileURL\": \"s3://bucket/case_123/model.stl\"\n}" },
+            "url": { "raw": "{{base_url}}/cases/{{caseId}}/files", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}", "files"] },
+            "description": "Maps to: R-17 / S-17 (Functional) - STL accepted."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (STL)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{dentist_token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"fileType\": \"STL\",\n  \"fileURL\": \"s3://bucket/case_123/model.stl\"\n}" },
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}/files", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}", "files"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"fileId\": \"file_stl_001\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/model.stl\",\n  \"fileType\": \"STL\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:20:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-17.2 Upload DICOM accepted (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('fileType is DICOM', function () { pm.expect(json.fileType).to.eql('DICOM'); });",
+                  "pm.test('caseId matches', function () { pm.expect(json.caseId).to.eql(pm.environment.get('caseId')); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "201 File Uploaded (DICOM)" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"fileType\": \"DICOM\",\n  \"fileURL\": \"s3://bucket/case_123/radio.dcm\"\n}" },
+            "url": { "raw": "{{base_url}}/cases/{{caseId}}/files", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}", "files"] },
+            "description": "Maps to: R-17 / S-17 (Functional) - DICOM accepted."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (DICOM)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{dentist_token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"fileType\": \"DICOM\",\n  \"fileURL\": \"s3://bucket/case_123/radio.dcm\"\n}" },
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}/files", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}", "files"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"fileId\": \"file_dicom_001\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/radio.dcm\",\n  \"fileType\": \"DICOM\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:21:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-17.3 Upload PDF accepted (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('fileType is PDF', function () { pm.expect(json.fileType).to.eql('PDF'); });",
+                  "pm.test('caseId matches', function () { pm.expect(json.caseId).to.eql(pm.environment.get('caseId')); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "201 File Uploaded (PDF)" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/report.pdf\"\n}" },
+            "url": { "raw": "{{base_url}}/cases/{{caseId}}/files", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}", "files"] },
+            "description": "Maps to: R-17 / S-17 (Functional) - PDF accepted."
+          },
+          "response": [
+            {
+              "name": "201 File Uploaded (PDF)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{dentist_token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"fileType\": \"PDF\",\n  \"fileURL\": \"s3://bucket/case_123/report.pdf\"\n}" },
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}/files", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}", "files"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"fileId\": \"file_pdf_001\",\n  \"caseId\": \"case_123\",\n  \"fileURL\": \"s3://bucket/case_123/report.pdf\",\n  \"fileType\": \"PDF\",\n  \"uploadedBy\": \"user_dentist_1\",\n  \"uploadedAt\": \"2026-02-16T20:22:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-18 Upload unsupported type rejected (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "400 Unsupported File Type" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"fileType\": \"TXT\",\n  \"fileURL\": \"s3://bucket/case_123/notes.txt\"\n}" },
+            "url": { "raw": "{{base_url}}/cases/{{caseId}}/files", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}", "files"] },
+            "description": "Maps to: R-18 / S-18 (Negative/Validation) - TXT rejected."
+          },
+          "response": [
+            {
+              "name": "400 Unsupported File Type",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{dentist_token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"fileType\": \"TXT\",\n  \"fileURL\": \"s3://bucket/case_123/notes.txt\"\n}" },
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}/files", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}", "files"] }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{ \"code\": \"VALIDATION_ERROR\", \"message\": \"Unsupported fileType. Allowed: STL, DICOM, PDF.\" }"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

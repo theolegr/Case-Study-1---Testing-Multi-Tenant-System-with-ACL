@@ -1,0 +1,247 @@
+{
+  "info": {
+    "name": "QA Portfolio - Feature 3 (Case Creation & Default ACL)",
+    "_postman_id": "e2f2f0d6-9d5b-4a7f-8c9d-444444444444",
+    "description": "Feature 3: Case creation & default ACL (mock-ready). Dentist creates case (201) and default ACL applied. Assistant cannot create (403).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Feature 3 - Case Creation & Default ACL",
+      "item": [
+        {
+          "name": "S-05 Dentist creates case (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('Case has required fields', function () {",
+                  "  pm.expect(json).to.have.property('caseId');",
+                  "  pm.expect(json).to.have.property('orgId');",
+                  "  pm.expect(json).to.have.property('patientId');",
+                  "  pm.expect(json).to.have.property('dentistId');",
+                  "  pm.expect(json).to.have.property('permissions');",
+                  "  pm.expect(json.permissions).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Case belongs to org_a', function () {",
+                  "  pm.expect(json.orgId).to.eql(pm.environment.get('org_a_id'));",
+                  "});",
+                  "",
+                  "// store for next requests",
+                  "pm.environment.set('caseId', json.caseId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "201 Case Created (Default ACL)" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_001\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases",
+              "host": ["{{base_url}}"],
+              "path": ["cases"]
+            },
+            "description": "Maps to: R-05 / S-05 (Functional)."
+          },
+          "response": [
+            {
+              "name": "201 Case Created (Default ACL)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{dentist_token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"patientId\": \"patient_001\"\n}" },
+                "url": { "raw": "{{base_url}}/cases", "host": ["{{base_url}}"], "path": ["cases"] }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_001\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"createdAt\": \"2026-02-16T19:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-06 Default permissions grant dentist full CRUD (GET case 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "const dentistId = pm.environment.get('dentist_userId');",
+                  "const perms = json.permissions || [];",
+                  "const p = perms.find(x => x.userId === dentistId);",
+                  "",
+                  "pm.test('Dentist ACL entry exists', function () {",
+                  "  pm.expect(p).to.be.ok;",
+                  "});",
+                  "pm.test('Dentist has full CRUD', function () {",
+                  "  pm.expect(p.canCreate).to.eql(true);",
+                  "  pm.expect(p.canRead).to.eql(true);",
+                  "  pm.expect(p.canUpdate).to.eql(true);",
+                  "  pm.expect(p.canDelete).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "200 Get Case (Default ACL)" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}"]
+            },
+            "description": "Maps to: R-06 / S-06 (Functional)."
+          },
+          "response": [
+            {
+              "name": "200 Get Case (Default ACL)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{dentist_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_001\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"createdAt\": \"2026-02-16T19:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-07 Default permissions grant assistant read-only (GET case 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "const assistantId = pm.environment.get('assistant_userId');",
+                  "const perms = json.permissions || [];",
+                  "const p = perms.find(x => x.userId === assistantId);",
+                  "",
+                  "pm.test('Assistant ACL entry exists', function () {",
+                  "  pm.expect(p).to.be.ok;",
+                  "});",
+                  "pm.test('Assistant is read-only', function () {",
+                  "  pm.expect(p.canCreate).to.eql(false);",
+                  "  pm.expect(p.canRead).to.eql(true);",
+                  "  pm.expect(p.canUpdate).to.eql(false);",
+                  "  pm.expect(p.canDelete).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{assistant_token}}" },
+              { "key": "x-mock-response-name", "value": "200 Get Case (Default ACL)" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}"]
+            },
+            "description": "Maps to: R-07 / S-07 (Functional)."
+          }
+        },
+        {
+          "name": "S-08 Assistant cannot create case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{assistant_token}}" },
+              { "key": "x-mock-response-name", "value": "403 Assistant Forbidden (Create Case)" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_001\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases",
+              "host": ["{{base_url}}"],
+              "path": ["cases"]
+            },
+            "description": "Maps to: R-08 / S-08 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Create Case)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{assistant_token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"patientId\": \"patient_001\"\n}" },
+                "url": { "raw": "{{base_url}}/cases", "host": ["{{base_url}}"], "path": ["cases"] }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"Only dentists can create cases.\" }"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

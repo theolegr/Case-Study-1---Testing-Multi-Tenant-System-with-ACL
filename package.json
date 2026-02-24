@@ -1,0 +1,22 @@
+{
+  "name": "case-study-1---testing-multi-tenant-system-with-acl",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "smoke": "bash newman/run-smoke.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "reporter": "^0.1.0"
+  },
+  "devDependencies": {
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "info": {
+    "name": "QA Portfolio - Feature 5 (Case Update & Delete - ACL)",
+    "_postman_id": "a5f2f0d6-9d5b-4a7f-8c9d-666666666666",
+    "description": "Feature 5: Case update/delete permissions via ACL (mock-ready). Dentist allowed, assistant forbidden.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Feature 5 - Case Update & Delete (ACL)",
+      "item": [
+        {
+          "name": "S-11 Dentist can update case (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "pm.test('CaseId matches env', function () {",
+                  "  pm.expect(json.caseId).to.eql(pm.environment.get('caseId'));",
+                  "});",
+                  "pm.test('PatientId updated', function () {",
+                  "  pm.expect(json.patientId).to.eql('patient_002');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "200 Case Updated" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_002\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}"]
+            },
+            "description": "Maps to: R-11 / S-11 (Functional)."
+          },
+          "response": [
+            {
+              "name": "200 Case Updated",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{dentist_token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"patientId\": \"patient_002\"\n}" },
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}"] }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"patientId\": \"patient_002\",\n  \"dentistId\": \"user_dentist_1\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": false, \"canDelete\": false }\n  ],\n  \"updatedAt\": \"2026-02-16T20:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-12 Assistant cannot update case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{assistant_token}}" },
+              { "key": "x-mock-response-name", "value": "403 Assistant Forbidden (Update Case)" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"patient_002\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}"]
+            },
+            "description": "Maps to: R-12 / S-12 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Update Case)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{assistant_token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"patientId\": \"patient_002\"\n}" },
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}"] }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canUpdate permission on this case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-13 Dentist can delete case (204)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 204', function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "204 Case Deleted" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}"]
+            },
+            "description": "Maps to: R-13 / S-13 (Functional)."
+          },
+          "response": [
+            {
+              "name": "204 Case Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [{ "key": "Authorization", "value": "Bearer {{dentist_token}}" }],
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}"] }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "S-14 Assistant cannot delete case (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{assistant_token}}" },
+              { "key": "x-mock-response-name", "value": "403 Assistant Forbidden (Delete Case)" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}"]
+            },
+            "description": "Maps to: R-14 / S-14 (Negative/Auth)."
+          },
+          "response": [
+            {
+              "name": "403 Assistant Forbidden (Delete Case)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [{ "key": "Authorization", "value": "Bearer {{assistant_token}}" }],
+                "url": { "raw": "{{base_url}}/cases/{{caseId}}", "host": ["{{base_url}}"], "path": ["cases", "{{caseId}}"] }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canDelete permission on this case.\" }"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "QA Portfolio - Feature 9 (Case ACL Management)",
+    "_postman_id": "e9f2f0d6-9d5b-4a7f-8c9d-aaaaaaaaaaaa",
+    "description": "Feature 9: Case permission management (ACL). Cross-org user in ACL -> 400. Only canUpdate can update ACL -> 403/200. Owner safeguards -> 400. Mock-ready with x-mock-response-name.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Feature 9 - Case ACL Management",
+      "item": [
+        {
+          "name": "S-22 Cannot add cross-org user in ACL (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "400 Cross-Org User In ACL" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false },\n    { \"userId\": \"{{dentist_b_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}", "acl"]
+            },
+            "description": "R-22 / S-22. Validation: only same-org users can be present in ACL. Cross-org user -> 400."
+          },
+          "response": [
+            {
+              "name": "400 Cross-Org User In ACL",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{dentist_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false },\n    { \"userId\": \"{{dentist_b_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": ["{{base_url}}"],
+                  "path": ["cases", "{{caseId}}", "acl"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{ \"code\": \"VALIDATION_ERROR\", \"message\": \"ACL entries must belong to the same org as the case.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-23.1 User without update access cannot update ACL (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 403', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{assistant_token}}" },
+              { "key": "x-mock-response-name", "value": "403 No canUpdate For ACL Change" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}", "acl"]
+            },
+            "description": "R-23 / S-23.1. AuthZ: only users with canUpdate on the case can update ACL. Assistant (read-only) -> 403."
+          },
+          "response": [
+            {
+              "name": "403 No canUpdate For ACL Change",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{assistant_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": ["{{base_url}}"],
+                  "path": ["cases", "{{caseId}}", "acl"]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{ \"code\": \"FORBIDDEN\", \"message\": \"User does not have canUpdate permission to modify ACL.\" }"
+            }
+          ]
+        },
+        {
+          "name": "S-23.2 User with update access can update ACL (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('ACL updated contains assistant with canUpdate true', function () {",
+                  "  pm.expect(json).to.have.property('permissions');",
+                  "  const p = (json.permissions || []).find(x => x.userId === pm.environment.get('assistant_userId'));",
+                  "  pm.expect(p, 'assistant ACL entry missing').to.be.ok;",
+                  "  pm.expect(p.canUpdate).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "200 ACL Updated (Assistant canUpdate)" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}", "acl"]
+            },
+            "description": "R-23 / S-23.2. Functional: dentist (canUpdate) updates ACL to grant assistant canUpdate."
+          },
+          "response": [
+            {
+              "name": "200 ACL Updated (Assistant canUpdate)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{dentist_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{dentist_userId}}\", \"canCreate\": true, \"canRead\": true, \"canUpdate\": true, \"canDelete\": true },\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": true, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": ["{{base_url}}"],
+                  "path": ["cases", "{{caseId}}", "acl"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"caseId\": \"case_123\",\n  \"orgId\": \"org_a\",\n  \"permissions\": [\n    { \"userId\": \"user_dentist_1\", \"canCreate\": true,  \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": true },\n    { \"userId\": \"user_assistant_1\", \"canCreate\": false, \"canRead\": true,  \"canUpdate\": true,  \"canDelete\": false }\n  ],\n  \"updatedAt\": \"2026-02-16T20:40:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S-24 Owner cannot remove their own access safeguards (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  pm.test('Error has code/message', function () {",
+                  "    pm.expect(json).to.have.property('code');",
+                  "    pm.expect(json).to.have.property('message');",
+                  "  });",
+                  "} catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{dentist_token}}" },
+              { "key": "x-mock-response-name", "value": "400 Owner Safeguard Violation" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cases/{{caseId}}/acl",
+              "host": ["{{base_url}}"],
+              "path": ["cases", "{{caseId}}", "acl"]
+            },
+            "description": "R-24 / S-24. Validation safeguard: owner must remain full CRUD; cannot remove all owner permissions -> 400."
+          },
+          "response": [
+            {
+              "name": "400 Owner Safeguard Violation",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{dentist_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"permissions\": [\n    { \"userId\": \"{{assistant_userId}}\", \"canCreate\": false, \"canRead\": true, \"canUpdate\": false, \"canDelete\": false }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/cases/{{caseId}}/acl",
+                  "host": ["{{base_url}}"],
+                  "path": ["cases", "{{caseId}}", "acl"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{ \"code\": \"VALIDATION_ERROR\", \"message\": \"Owner must remain full CRUD on the case.\" }"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
